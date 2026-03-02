@@ -1,8 +1,9 @@
 package org.sportradar.assignment.service;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.TreeSet;
 import org.junit.jupiter.api.BeforeEach;
@@ -155,5 +156,22 @@ class InMemoryScoreBoardTest {
         assertEquals(3, games.size());
         assertEquals("USA", games.first().getHomeTeam());
         assertEquals("Mexico", games.last().getHomeTeam());
+    }
+
+    @Test
+    void shouldGetCorrectSummaryOrderedByHigherTotalScore() {
+        final String id1 = scoreBoard.startGame("Mexico", "Canada");
+        final String id2 = scoreBoard.startGame("Brazil", "Peru");
+        final String id3 = scoreBoard.startGame("USA", "France");
+
+        scoreBoard.updateScore(id1, 3, 3);
+        scoreBoard.updateScore(id2, 2, 2);
+        scoreBoard.updateScore(id3, 0, 3);
+
+        final TreeSet<Game> games = scoreBoard.getSummary();
+
+        assertEquals(3, games.size());
+        assertEquals("Mexico", games.first().getHomeTeam());
+        assertEquals("USA", games.last().getHomeTeam());
     }
 }
